@@ -1,0 +1,11 @@
+[project]
+name = "certnet"
+version = "0.0.1"
+requires-python = ">=3.9"
+dependencies = ["networkx"]
+
+[project.optional-dependencies]
+intent = ["scikit-learn", "sentence-transformers"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

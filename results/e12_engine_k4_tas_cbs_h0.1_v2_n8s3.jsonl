@@ -1,0 +1,11 @@
+{"n": 8, "seed": 3, "edge": ["s0", "s1"], "shed": 6, "shed_value": 9, "greedy": 3, "greedy_s": 0.489, "value": 3, "source": "greedy", "optimal": false, "exact_s": 299.55, "exact_complete": false}
+{"n": 8, "seed": 3, "edge": ["s0", "s7"], "shed": 6, "shed_value": 8, "greedy": 4, "greedy_s": 1.487, "value": 4, "source": "greedy", "optimal": false, "exact_s": 298.53, "exact_complete": false}
+{"n": 8, "seed": 3, "edge": ["s1", "s2"], "shed": 3, "shed_value": 8, "greedy": 0, "greedy_s": 1.864, "value": 2, "source": "exact", "optimal": true, "exact_s": 3.48, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s1", "s4"], "shed": 1, "shed_value": 3, "greedy": 0, "greedy_s": 0.99, "value": 0, "source": "fallback", "optimal": true, "exact_s": 0.22, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s2", "s3"], "shed": 2, "shed_value": 6, "greedy": 0, "greedy_s": 1.48, "value": 0, "source": "fallback", "optimal": true, "exact_s": 1.13, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s2", "s7"], "shed": 4, "shed_value": 8, "greedy": 1, "greedy_s": 3.087, "value": 1, "source": "greedy", "optimal": true, "exact_s": 86.79, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s3", "s4"], "shed": 3, "shed_value": 7, "greedy": 2, "greedy_s": 1.639, "value": 2, "source": "greedy", "optimal": true, "exact_s": 3.94, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s4", "s5"], "shed": 2, "shed_value": 4, "greedy": 1, "greedy_s": 1.17, "value": 1, "source": "greedy", "optimal": true, "exact_s": 0.53, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s5", "s6"], "shed": 1, "shed_value": 3, "greedy": 0, "greedy_s": 1.006, "value": 0, "source": "fallback", "optimal": true, "exact_s": 0.26, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s5", "s7"], "shed": 2, "shed_value": 5, "greedy": 2, "greedy_s": 1.79, "value": 2, "source": "greedy", "optimal": true, "exact_s": 0.83, "exact_complete": true}
+{"n": 8, "seed": 3, "edge": ["s6", "s7"], "shed": 4, "shed_value": 5, "greedy": 3, "greedy_s": 1.348, "value": 3, "source": "greedy", "optimal": true, "exact_s": 291.35, "exact_complete": true}

@@ -1,0 +1,88 @@
+{
+ "plans": 73,
+ "plans_built": 73,
+ "mbar_median": 8,
+ "mbar_max": 11,
+ "rows": [
+  {
+   "eta": 0.0002,
+   "Delta_median_ms": 145.17557902157097,
+   "Delta_max_ms": 394.14450645461653,
+   "plan_median_ms": 824.5623513229623,
+   "source_only_Delta_median_ms": 4637.651187547987,
+   "plan_max_ms": 3463.379459902259,
+   "cost_median_pct": 0.15988804478878071,
+   "cost_max_pct": 0.21978013194718926
+  },
+  {
+   "eta": 0.0005,
+   "Delta_median_ms": 58.740466023356795,
+   "Delta_max_ms": 158.32550679675523,
+   "plan_median_ms": 333.9513504901651,
+   "source_only_Delta_median_ms": 1855.718728297945,
+   "plan_max_ms": 1393.8454033896178,
+   "cost_median_pct": 0.3993006995626325,
+   "cost_max_pct": 0.5486270604388777
+  },
+  {
+   "eta": 0.001,
+   "Delta_median_ms": 29.928761690618742,
+   "Delta_max_ms": 79.7191735774681,
+   "plan_median_ms": 170.57235035695444,
+   "source_only_Delta_median_ms": 928.407908547931,
+   "plan_max_ms": 704.0007178854041,
+   "cost_median_pct": 0.797205593005601,
+   "cost_max_pct": 1.0945164670461582
+  },
+  {
+   "eta": 0.002,
+   "Delta_median_ms": 15.487269064299767,
+   "Delta_max_ms": 40.416006967824536,
+   "plan_median_ms": 88.96894399780288,
+   "source_only_Delta_median_ms": 464.75249867292393,
+   "plan_max_ms": 359.0783751332972,
+   "cost_median_pct": 1.5888446881790252,
+   "cost_max_pct": 2.178131473475453
+  },
+  {
+   "eta": 0.005,
+   "Delta_median_ms": 6.832094600792327,
+   "Delta_max_ms": 16.834107002038394,
+   "plan_median_ms": 39.09789873459945,
+   "source_only_Delta_median_ms": 186.55925274791974,
+   "plan_max_ms": 152.124969482033,
+   "cost_median_pct": 3.9306956424563166,
+   "cost_max_pct": 5.364542018655705
+  },
+  {
+   "eta": 0.01,
+   "Delta_median_ms": 3.9798139876421588,
+   "Delta_max_ms": 8.973473680109684,
+   "plan_median_ms": 23.292520129936733,
+   "source_only_Delta_median_ms": 93.82817077291834,
+   "plan_max_ms": 83.14050093161165,
+   "cost_median_pct": 7.7255305572079935,
+   "cost_max_pct": 10.466174574128361
+  },
+  {
+   "eta": 0.02,
+   "Delta_median_ms": 2.4751963056375144,
+   "Delta_max_ms": 5.043157019145329,
+   "plan_median_ms": 14.775745539880525,
+   "source_only_Delta_median_ms": 47.46691400350023,
+   "plan_max_ms": 48.64826665640098,
+   "cost_median_pct": 14.923697741821451,
+   "cost_max_pct": 19.926864925020414
+  },
+  {
+   "eta": 0.05,
+   "Delta_median_ms": 1.6469568100749534,
+   "Delta_max_ms": 2.795292609127456,
+   "plan_median_ms": 9.612587886979956,
+   "source_only_Delta_median_ms": 19.654839522210384,
+   "plan_max_ms": 27.95292609127456,
+   "cost_median_pct": 33.65795687109377,
+   "cost_max_pct": 43.119990772354036
+  }
+ ]
+}

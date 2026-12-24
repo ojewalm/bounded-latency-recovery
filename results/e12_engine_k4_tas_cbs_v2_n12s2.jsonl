@@ -1,0 +1,15 @@
+{"n": 12, "seed": 2, "edge": ["s0", "s1"], "shed": 14, "shed_value": 17, "greedy": 4, "greedy_s": 1.166, "value": 4, "source": "greedy", "optimal": false, "exact_s": 298.9, "exact_complete": false}
+{"n": 12, "seed": 2, "edge": ["s0", "s11"], "shed": 5, "shed_value": 9, "greedy": 2, "greedy_s": 1.502, "value": 2, "source": "greedy", "optimal": true, "exact_s": 39.94, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s1", "s2"], "shed": 16, "shed_value": 20, "greedy": 3, "greedy_s": 1.097, "value": 3, "source": "greedy", "optimal": false, "exact_s": 299.04, "exact_complete": false}
+{"n": 12, "seed": 2, "edge": ["s1", "s5"], "shed": 13, "shed_value": 17, "greedy": 0, "greedy_s": 3.104, "value": 0, "source": "fallback", "optimal": false, "exact_s": 296.9, "exact_complete": false}
+{"n": 12, "seed": 2, "edge": ["s10", "s11"], "shed": 5, "shed_value": 12, "greedy": 1, "greedy_s": 0.596, "value": 2, "source": "exact", "optimal": true, "exact_s": 23.82, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s2", "s10"], "shed": 5, "shed_value": 9, "greedy": 2, "greedy_s": 0.732, "value": 2, "source": "greedy", "optimal": true, "exact_s": 55.63, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s2", "s3"], "shed": 5, "shed_value": 12, "greedy": 0, "greedy_s": 2.087, "value": 0, "source": "fallback", "optimal": false, "exact_s": 118.72, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s3", "s4"], "shed": 5, "shed_value": 12, "greedy": 3, "greedy_s": 0.835, "value": 3, "source": "greedy", "optimal": true, "exact_s": 46.39, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s4", "s11"], "shed": 5, "shed_value": 8, "greedy": 2, "greedy_s": 2.728, "value": 2, "source": "greedy", "optimal": true, "exact_s": 101.25, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s4", "s5"], "shed": 5, "shed_value": 10, "greedy": 2, "greedy_s": 2.311, "value": 2, "source": "greedy", "optimal": true, "exact_s": 65.74, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s5", "s6"], "shed": 8, "shed_value": 13, "greedy": 1, "greedy_s": 4.711, "value": 1, "source": "greedy", "optimal": false, "exact_s": 295.33, "exact_complete": false}
+{"n": 12, "seed": 2, "edge": ["s6", "s7"], "shed": 6, "shed_value": 9, "greedy": 1, "greedy_s": 4.897, "value": 1, "source": "greedy", "optimal": false, "exact_s": 295.15, "exact_complete": false}
+{"n": 12, "seed": 2, "edge": ["s7", "s8"], "shed": 7, "shed_value": 12, "greedy": 3, "greedy_s": 1.385, "value": 3, "source": "greedy", "optimal": false, "exact_s": 298.62, "exact_complete": false}
+{"n": 12, "seed": 2, "edge": ["s8", "s9"], "shed": 5, "shed_value": 8, "greedy": 3, "greedy_s": 1.732, "value": 4, "source": "exact", "optimal": true, "exact_s": 64.92, "exact_complete": true}
+{"n": 12, "seed": 2, "edge": ["s9", "s10"], "shed": 5, "shed_value": 10, "greedy": 1, "greedy_s": 6.081, "value": 2, "source": "exact", "optimal": true, "exact_s": 126.09, "exact_complete": true}

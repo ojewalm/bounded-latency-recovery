@@ -1,0 +1,41 @@
+(i) Interruption per rerouted flow (ms), recovery runs of Table 1 (random and synchronous phases; TAS+ATS both regulators)
+arch | T_inst ms | flows (runs) | p50 | p90 | p99 | max | T_det+T_look+Delta median / max
+TAS+SP | 0 | 88 (28) | 2.77 | 4.16 | 7.81 | 7.81 | 2.17 / 2.35
+TAS+SP | 10 | 88 (28) | 19.00 | 22.51 | 23.75 | 23.75 | 2.17 / 2.35
+TAS+SP | 50 | 88 (28) | 81.03 | 101.18 | 102.64 | 102.64 | 2.17 / 2.35
+TAS+CBS | 0 | 52 (30) | 3.16 | 4.85 | 7.82 | 7.82 | 2.48 / 2.72
+TAS+CBS | 10 | 52 (30) | 17.20 | 23.38 | 25.80 | 25.80 | 2.48 / 2.72
+TAS+CBS | 50 | 52 (30) | 71.78 | 101.11 | 103.14 | 103.14 | 2.48 / 2.72
+TAS+ATS | 0 | 244 (64) | 7.47 | 12.00 | 15.25 | 15.55 | 5.71 / 14.06
+TAS+ATS | 10 | 244 (64) | 22.70 | 29.03 | 34.73 | 34.75 | 5.71 / 14.06
+TAS+ATS | 50 | 244 (64) | 81.33 | 105.63 | 111.77 | 111.79 | 5.71 / 14.06
+
+Decomposition at T_inst = 0 (times after the cut, ms). Model: gap = restart_cmd - last_before + wait for the next
+source release after the restart command (<= period) + delay of that packet. Largest 5 per arch:
+  TAS+SP s12 seed1 ['s1', 's2'] sync=True per-flow f4: gap 7.81, period 3.90, Delta 1.04, restart cmd 2.04, last arrival -2.118 (sent -2.151), first sent after restart +3.618, its delay 37.0 us
+  TAS+SP s12 seed0 ['s0', 's4'] sync=True per-flow f28: gap 6.32, period 3.16, Delta 1.35, restart cmd 2.35, last arrival -1.646 (sent -1.673), first sent after restart +2.289, its delay 39.5 us
+  TAS+SP s12 seed0 ['s0', 's4'] sync=False per-flow f28: gap 6.32, period 3.16, Delta 1.35, restart cmd 2.35, last arrival -1.751 (sent -1.778), first sent after restart +2.184, its delay 34.4 us
+  TAS+SP s8 seed3 ['s1', 's2'] sync=False per-flow f18: gap 5.99, period 2.00, Delta 1.28, restart cmd 2.27, last arrival -1.976 (sent -2.013), first sent after restart +1.700, its delay 40.9 us
+  TAS+SP s8 seed0 ['s0', 's7'] sync=True per-flow f26: gap 5.96, period 2.97, Delta 0.90, restart cmd 1.90, last arrival -1.484 (sent -1.506), first sent after restart +2.535, its delay 41.1 us
+  TAS+SP: identity residual max |.| 5.65e-15 ms; interruption - (T_det+T_look+Delta): median 0.64, max 5.77 ms; flows with interruption <= 1+Delta+period+delay_after: 50/88, <= 1+Delta+2 period+delay_after: 88/88; largest gap not the restart gap (a later ordinary inter-arrival gap): 3; first release after restart within one period: 85/88; last arrival before the cut: 84/88
+  TAS+CBS s12 seed1 ['s1', 's2'] sync=False per-flow f4: gap 7.82, period 3.90, Delta 1.13, restart cmd 2.13, last arrival -2.093 (sent -2.115), first sent after restart +3.562, its delay 37.0 us
+  TAS+CBS s12 seed1 ['s1', 's2'] sync=True per-flow f4: gap 7.81, period 3.90, Delta 1.13, restart cmd 2.13, last arrival -2.118 (sent -2.151), first sent after restart +3.526, its delay 37.0 us
+  TAS+CBS s8 seed3 ['s0', 's1'] sync=False per-flow f12: gap 6.46, period 3.22, Delta 1.53, restart cmd 2.53, last arrival -1.965 (sent -2.013), first sent after restart +1.897, its delay 65.6 us
+  TAS+CBS s8 seed2 ['s0', 's7'] sync=False per-flow f19: gap 5.39, period 1.80, Delta 1.60, restart cmd 2.60, last arrival -1.149 (sent -1.172), first sent after restart +1.622, its delay 14.2 us
+  TAS+CBS s8 seed2 ['s0', 's1'] sync=False per-flow f19: gap 5.39, period 1.80, Delta 1.46, restart cmd 2.46, last arrival -1.149 (sent -1.172), first sent after restart +1.763, its delay 12.5 us
+  TAS+CBS: identity residual max |.| 3.71e-15 ms; interruption - (T_det+T_look+Delta): median 0.65, max 5.69 ms; flows with interruption <= 1+Delta+period+delay_after: 20/52, <= 1+Delta+2 period+delay_after: 52/52; largest gap not the restart gap (a later ordinary inter-arrival gap): 0; first release after restart within one period: 52/52; last arrival before the cut: 52/52
+  TAS+ATS s8 seed3 ['s0', 's1'] sync=False per-flow f40: gap 15.55, period 0.91, Delta 13.06, restart cmd 14.06, last arrival -0.621 (sent -0.627), first sent after restart +0.853, its delay 17.0 us
+  TAS+ATS s8 seed3 ['s0', 's1'] sync=False interleaved f40: gap 15.55, period 0.91, Delta 13.06, restart cmd 14.06, last arrival -0.621 (sent -0.627), first sent after restart +0.853, its delay 17.0 us
+  TAS+ATS s12 seed0 ['s0', 's11'] sync=False per-flow f24: gap 15.25, period 5.07, Delta 5.71, restart cmd 6.71, last arrival -4.914 (sent -4.934), first sent after restart +3.575, its delay 43.2 us
+  TAS+ATS s12 seed0 ['s0', 's11'] sync=False interleaved f24: gap 15.25, period 5.07, Delta 5.71, restart cmd 6.71, last arrival -4.914 (sent -4.934), first sent after restart +3.575, its delay 43.2 us
+  TAS+ATS s8 seed3 ['s0', 's1'] sync=True per-flow f30: gap 15.11, period 1.51, Delta 13.06, restart cmd 14.06, last arrival -0.657 (sent -0.666), first sent after restart +0.375, its delay 19.2 us
+  TAS+ATS: identity residual max |.| 7.20e-15 ms; interruption - (T_det+T_look+Delta): median 0.79, max 8.53 ms; flows with interruption <= 1+Delta+period+delay_after: 96/244, <= 1+Delta+2 period+delay_after: 244/244; largest gap not the restart gap (a later ordinary inter-arrival gap): 0; first release after restart within one period: 244/244; last arrival before the cut: 244/244
+
+(ii) Per-packet ratio delay / bound of the union U(sigma) (T_inst = 0)
+kind | arch | runs | packets | p50 | p99 | p99.9 | max
+restore | TAS+SP | missing
+restore | TAS+CBS | missing
+restore | TAS+ATS | missing
+recovery | TAS+SP | 36 | 244825 | 0.054 | 0.223 | 0.279 | 0.345
+recovery | TAS+CBS | missing
+recovery | TAS+ATS | missing

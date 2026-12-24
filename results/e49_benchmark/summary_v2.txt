@@ -1,0 +1,512 @@
+== Mapping parameters
+{
+ "tas_cycle_us": 200.0,
+ "directed_ports": 46,
+ "tc7_closed_window_us_min_med_max_all_ports": [
+  0.0,
+  19.008,
+  77.872
+ ],
+ "ports_with_tc7_window": 31,
+ "tc7_closed_window_us_min_med_max_nonzero": [
+  8.0,
+  24.704,
+  77.872
+ ],
+ "guard_band_frame_bits": 12336.0,
+ "guard_band_us": 12.336,
+ "closed_plus_guard_us_min_med_max": [
+  12.336,
+  31.344,
+  90.208
+ ],
+ "idle_slopes": {
+  "tas_cbs": "class A 0.5 c, class B 0.25 c (c = 1 Gb/s), every port",
+  "tas_sp": "none",
+  "tas_ats": "none (strict priority); ATS regulators at reserved rate graded by eta = 0.01 per hop"
+ },
+ "class_map": {
+  "TC6": "A",
+  "TC5": "A",
+  "TC4": "B",
+  "TC3": "B",
+  "TC2": "B"
+ },
+ "deadlines": "class A (TC6, TC5): period P; class B (TC4, TC3, TC2): 2P",
+ "frame_convention": "maxFrameSize S bytes = tagged Ethernet frame incl. header and FCS; wire bits L = (S + 20) * 8 (preamble, SFD, IFG); one frame per period, LB (r = L/P, b = L), minFrameSize ignored",
+ "tc7": "not admitted/simulated; per-port closed window = sum of TC7 frame times crossing the port, max over nominal routing and every single switch-to-switch failure"
+}
+
+== Per-class acceptance (admitted / candidates)
+arch     TC6  TC5  TC4  TC3  TC2  total
+tas_sp   23/39  5/45  29/29  18/20  17/19  92/152
+tas_cbs  17/39  5/45  18/29  5/20  7/19  52/152
+tas_ats  23/39  11/45  29/29  19/20  14/19  96/152
+
+== tas_sp
+{
+ "admitted": 92,
+ "candidates": 152,
+ "per_tc_total_admitted": {
+  "2": [
+   19,
+   17
+  ],
+  "3": [
+   20,
+   18
+  ],
+  "4": [
+   29,
+   29
+  ],
+  "5": [
+   45,
+   5
+  ],
+  "6": [
+   39,
+   23
+  ]
+ },
+ "ss_links": 8,
+ "affected": 126,
+ "rerouted": 96,
+ "shed": 30,
+ "union_only_shed": 35,
+ "plan_check_rejects_union_fallback": 3,
+ "plans_certified": 8,
+ "Delta_ms_min_med_max": [
+  2.90885473327161,
+  2.9681956022644176,
+  3.269566894380652
+ ],
+ "drain_ms_max": 1.2282530788358068,
+ "plan_over_single_max": 1.016605168693891,
+ "settle_emergency_ms_med_max": [
+  4.936391204528835,
+  5.539133788761304
+ ],
+ "es_links": 15,
+ "es_affected_admitted": 184,
+ "per_link": {
+  "SW1-SW2": {
+   "affected": 13,
+   "rerouted": 11,
+   "shed": 2,
+   "union_only_shed": 2,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 2.989613492286371,
+   "drain_wait_ms": 1.0847984622631504
+  },
+  "SW1-SW3": {
+   "affected": 24,
+   "rerouted": 17,
+   "shed": 7,
+   "union_only_shed": 6,
+   "plan_check_rejects_union_fallback": true,
+   "Delta_ms": 2.963331425807479,
+   "drain_wait_ms": 1.0736063593916334
+  },
+  "SW1-SW4": {
+   "affected": 10,
+   "rerouted": 10,
+   "shed": 0,
+   "union_only_shed": 0,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 2.90885473327161,
+   "drain_wait_ms": 1.0540716305989857
+  },
+  "SW1-SW5": {
+   "affected": 16,
+   "rerouted": 16,
+   "shed": 0,
+   "union_only_shed": 4,
+   "plan_check_rejects_union_fallback": true,
+   "Delta_ms": 2.973059778721356,
+   "drain_wait_ms": 1.081284177438313
+  },
+  "SW2-SW3": {
+   "affected": 15,
+   "rerouted": 9,
+   "shed": 6,
+   "union_only_shed": 6,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 2.9605207690474207,
+   "drain_wait_ms": 1.0793749170684972
+  },
+  "SW2-SW5": {
+   "affected": 13,
+   "rerouted": 9,
+   "shed": 4,
+   "union_only_shed": 4,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 2.9096446985551196,
+   "drain_wait_ms": 1.0492872655269276
+  },
+  "SW3-SW4": {
+   "affected": 20,
+   "rerouted": 14,
+   "shed": 6,
+   "union_only_shed": 6,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 3.0315626707258394,
+   "drain_wait_ms": 1.1069395905302282
+  },
+  "SW4-SW5": {
+   "affected": 15,
+   "rerouted": 10,
+   "shed": 5,
+   "union_only_shed": 7,
+   "plan_check_rejects_union_fallback": true,
+   "Delta_ms": 3.269566894380652,
+   "drain_wait_ms": 1.2282530788358068
+  }
+ },
+ "inet_ti0": {
+  "runs": 32,
+  "max_over_plan_bound": 0.39657307686387167,
+  "over_plan_bound": 0,
+  "window_max_over_plan_bound": 0.3624075095815033,
+  "pp_max_over_union_bound": 0.39657307686387167,
+  "pp_over_union_bound": 0,
+  "pp_max_over_deadline": 0.34310727187499995,
+  "pp_packets": 223906,
+  "pp_flow_not_in_union": 0,
+  "misses": 0,
+  "max_over_deadline": 0.34310727187499995,
+  "rerouted_after_restart_max_over_Y_alone": 0.2660094237156988,
+  "outage_ms_median_of_run_medians": 4.7894800495,
+  "outage_ms_max": 12.888035879,
+  "interruption_analytic_ms_median": 3.9681956022644176
+ },
+ "inet_ti20": {
+  "runs": 32,
+  "max_over_plan_bound": 0.4009960516426606,
+  "over_plan_bound": 0,
+  "window_max_over_plan_bound": 0.4009960516426606,
+  "pp_max_over_union_bound": 0.43015080292168983,
+  "pp_over_union_bound": 0,
+  "pp_max_over_deadline": 0.34310727187499995,
+  "pp_packets": 394718,
+  "pp_flow_not_in_union": 0,
+  "misses": 0,
+  "max_over_deadline": 0.34310727187499995,
+  "rerouted_after_restart_max_over_Y_alone": 0.2660604332901542,
+  "outage_ms_median_of_run_medians": 36.7838765205,
+  "outage_ms_max": 51.288035879000006,
+  "interruption_analytic_ms_median": 43.968195602264416
+ }
+}
+
+== tas_cbs
+{
+ "admitted": 52,
+ "candidates": 152,
+ "per_tc_total_admitted": {
+  "2": [
+   19,
+   7
+  ],
+  "3": [
+   20,
+   5
+  ],
+  "4": [
+   29,
+   18
+  ],
+  "5": [
+   45,
+   5
+  ],
+  "6": [
+   39,
+   17
+  ]
+ },
+ "ss_links": 8,
+ "affected": 57,
+ "rerouted": 24,
+ "shed": 33,
+ "union_only_shed": 30,
+ "plan_check_rejects_union_fallback": 3,
+ "plans_certified": 8,
+ "Delta_ms_min_med_max": [
+  6.507766048915844,
+  6.507766048915844,
+  7.193746851308459
+ ],
+ "drain_ms_max": 1.742513972912705,
+ "plan_over_single_max": 1.0250240517684293,
+ "settle_emergency_ms_med_max": [
+  12.007354078406646,
+  13.3733942276896
+ ],
+ "es_links": 15,
+ "es_affected_admitted": 104,
+ "per_link": {
+  "SW1-SW2": {
+   "affected": 7,
+   "rerouted": 4,
+   "shed": 3,
+   "union_only_shed": 2,
+   "plan_check_rejects_union_fallback": true,
+   "Delta_ms": 7.02295214775028,
+   "drain_wait_ms": 1.742513972912705
+  },
+  "SW1-SW3": {
+   "affected": 11,
+   "rerouted": 8,
+   "shed": 3,
+   "union_only_shed": 3,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 7.193746851308459,
+   "drain_wait_ms": 1.586924113258688
+  },
+  "SW1-SW4": {
+   "affected": 5,
+   "rerouted": 3,
+   "shed": 2,
+   "union_only_shed": 2,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 6.507766048915844,
+   "drain_wait_ms": 1.5086089139407084
+  },
+  "SW1-SW5": {
+   "affected": 6,
+   "rerouted": 1,
+   "shed": 5,
+   "union_only_shed": 4,
+   "plan_check_rejects_union_fallback": true,
+   "Delta_ms": 6.507766048915844,
+   "drain_wait_ms": 1.5086089139407084
+  },
+  "SW2-SW3": {
+   "affected": 7,
+   "rerouted": 1,
+   "shed": 6,
+   "union_only_shed": 5,
+   "plan_check_rejects_union_fallback": true,
+   "Delta_ms": 6.507766048915844,
+   "drain_wait_ms": 1.5086089139407084
+  },
+  "SW2-SW5": {
+   "affected": 6,
+   "rerouted": 0,
+   "shed": 6,
+   "union_only_shed": 6,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 6.507766048915844,
+   "drain_wait_ms": 1.5086089139407084
+  },
+  "SW3-SW4": {
+   "affected": 8,
+   "rerouted": 3,
+   "shed": 5,
+   "union_only_shed": 5,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 6.820618925575132,
+   "drain_wait_ms": 1.5577323830789556
+  },
+  "SW4-SW5": {
+   "affected": 7,
+   "rerouted": 4,
+   "shed": 3,
+   "union_only_shed": 3,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 6.507766048915844,
+   "drain_wait_ms": 1.5086089139407084
+  }
+ },
+ "inet_ti0": {
+  "runs": 32,
+  "max_over_plan_bound": 0.30829931357717855,
+  "over_plan_bound": 0,
+  "window_max_over_plan_bound": 0.30829931357717855,
+  "pp_max_over_union_bound": 0.3321782622996855,
+  "pp_over_union_bound": 0,
+  "pp_max_over_deadline": 0.23252989,
+  "pp_packets": 139079,
+  "pp_flow_not_in_union": 0,
+  "misses": 0,
+  "max_over_deadline": 0.23252989,
+  "rerouted_after_restart_max_over_Y_alone": 0.1933461753066236,
+  "outage_ms_median_of_run_medians": 8.800936,
+  "outage_ms_max": 19.213203586000002,
+  "interruption_analytic_ms_median": 7.507766048915844
+ },
+ "inet_ti20": {
+  "runs": 32,
+  "max_over_plan_bound": 0.3147365014436815,
+  "over_plan_bound": 0,
+  "window_max_over_plan_bound": 0.3147365014436815,
+  "pp_max_over_union_bound": 0.33611066904156073,
+  "pp_over_union_bound": 0,
+  "pp_max_over_deadline": 0.2396177575,
+  "pp_packets": 230957,
+  "pp_flow_not_in_union": 0,
+  "misses": 0,
+  "max_over_deadline": 0.2396177575,
+  "rerouted_after_restart_max_over_Y_alone": 0.21413423012490537,
+  "outage_ms_median_of_run_medians": 40.447187858999996,
+  "outage_ms_max": 51.22046399999999,
+  "interruption_analytic_ms_median": 47.50776604891584
+ }
+}
+
+== tas_ats
+{
+ "admitted": 96,
+ "candidates": 152,
+ "per_tc_total_admitted": {
+  "2": [
+   19,
+   14
+  ],
+  "3": [
+   20,
+   19
+  ],
+  "4": [
+   29,
+   29
+  ],
+  "5": [
+   45,
+   11
+  ],
+  "6": [
+   39,
+   23
+  ]
+ },
+ "ss_links": 8,
+ "affected": 133,
+ "rerouted": 106,
+ "shed": 27,
+ "union_only_shed": 27,
+ "plan_check_rejects_union_fallback": 0,
+ "plans_certified": 8,
+ "Delta_ms_min_med_max": [
+  9.227971402858158,
+  12.164483357952147,
+  14.204930551348003
+ ],
+ "drain_ms_max": 1.025446193608725,
+ "plan_over_single_max": 1.0,
+ "settle_emergency_ms_med_max": [
+  57.25957130057997,
+  58.54111741452812
+ ],
+ "es_links": 15,
+ "es_affected_admitted": 192,
+ "per_link": {
+  "SW1-SW2": {
+   "affected": 18,
+   "rerouted": 16,
+   "shed": 2,
+   "union_only_shed": 2,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 13.608253946575417,
+   "drain_wait_ms": 0.9822347952087505
+  },
+  "SW1-SW3": {
+   "affected": 26,
+   "rerouted": 19,
+   "shed": 7,
+   "union_only_shed": 7,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 13.308344877086997,
+   "drain_wait_ms": 0.9967744362252587
+  },
+  "SW1-SW4": {
+   "affected": 11,
+   "rerouted": 10,
+   "shed": 1,
+   "union_only_shed": 1,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 9.59390541789331,
+   "drain_wait_ms": 0.9822347952087505
+  },
+  "SW1-SW5": {
+   "affected": 17,
+   "rerouted": 15,
+   "shed": 2,
+   "union_only_shed": 2,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 14.204930551348003,
+   "drain_wait_ms": 0.9822347952087505
+  },
+  "SW2-SW3": {
+   "affected": 13,
+   "rerouted": 8,
+   "shed": 5,
+   "union_only_shed": 5,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 11.44139738496835,
+   "drain_wait_ms": 0.9822347952087505
+  },
+  "SW2-SW5": {
+   "affected": 16,
+   "rerouted": 10,
+   "shed": 6,
+   "union_only_shed": 6,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 9.227971402858158,
+   "drain_wait_ms": 1.0145701269706844
+  },
+  "SW3-SW4": {
+   "affected": 18,
+   "rerouted": 17,
+   "shed": 1,
+   "union_only_shed": 1,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 12.323633535310226,
+   "drain_wait_ms": 1.025446193608725
+  },
+  "SW4-SW5": {
+   "affected": 14,
+   "rerouted": 11,
+   "shed": 3,
+   "union_only_shed": 3,
+   "plan_check_rejects_union_fallback": false,
+   "Delta_ms": 12.00533318059407,
+   "drain_wait_ms": 0.9931019427434037
+  }
+ },
+ "inet_ti0": {
+  "runs": 32,
+  "max_over_plan_bound": 0.37959578584439385,
+  "over_plan_bound": 0,
+  "window_max_over_plan_bound": 0.37959578584439385,
+  "pp_max_over_union_bound": 0.401322583362311,
+  "pp_over_union_bound": 0,
+  "pp_max_over_deadline": 0.32492657999999996,
+  "pp_packets": 315995,
+  "pp_flow_not_in_union": 0,
+  "misses": 0,
+  "max_over_deadline": 0.32492657999999996,
+  "rerouted_after_restart_max_over_Y_alone": 0.3026759091089924,
+  "outage_ms_median_of_run_medians": 13.989471538,
+  "outage_ms_max": 26.738117215000003,
+  "interruption_analytic_ms_median": 13.164483357952147
+ },
+ "inet_ti20": {
+  "runs": 32,
+  "max_over_plan_bound": 0.3796594629464525,
+  "over_plan_bound": 0,
+  "window_max_over_plan_bound": 0.3796594629464525,
+  "pp_max_over_union_bound": 0.42070540975967624,
+  "pp_over_union_bound": 0,
+  "pp_max_over_deadline": 0.33337287499999996,
+  "pp_packets": 493113,
+  "pp_flow_not_in_union": 0,
+  "misses": 0,
+  "max_over_deadline": 0.33337287499999996,
+  "rerouted_after_restart_max_over_Y_alone": 0.3953671356637687,
+  "outage_ms_median_of_run_medians": 46.807287704000004,
+  "outage_ms_max": 59.923264,
+  "interruption_analytic_ms_median": 53.16448335795215
+ }
+}

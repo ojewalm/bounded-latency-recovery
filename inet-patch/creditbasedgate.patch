@@ -1,0 +1,105 @@
+--- src/inet/queueing/gate/CreditBasedGate.cc
++++ src/inet/queueing/gate/CreditBasedGate.cc
+@@ -49,6 +49,19 @@
+         module->subscribe(transmissionEndedSignal, this);
+         module->subscribe(interpacketGapEndedSignal, this);
+         changeTimer = new cMessage("ChangeTimer");
++        // certnet patch: "t idle spend max; t idle spend max; ..." (seconds, credits/s, credits)
++        cStringTokenizer entries(par("rateSchedule").stringValue(), ";");
++        while (entries.hasMoreTokens()) {
++            std::vector<double> v = cStringTokenizer(entries.nextToken()).asDoubleVector();
++            if (v.empty())
++                continue;
++            if (v.size() != 4)
++                throw cRuntimeError("rateSchedule entry needs 4 numbers: time idle spend max");
++            rateChanges.push_back({SimTime(v[0]), v[1], v[2], v[3]});
++        }
++        rateTimer = new cMessage("RateTimer");
++        if (!rateChanges.empty())
++            scheduleAt(rateChanges[0].time, rateTimer);
+         WATCH(lastCurrentCreditEmitted);
+         WATCH(lastCurrentCreditEmittedTime);
+         WATCH(isTransmitting);
+@@ -64,7 +77,10 @@
+ 
+ void CreditBasedGate::handleMessage(cMessage *message)
+ {
+-    if (message == changeTimer) {
++    if (message == rateTimer) {
++        applyRateChange();
++    }
++    else if (message == changeTimer) {
+         EV_INFO << "Processing change timer" << EV_ENDL;
+         // 1. timer is executed when currentCredit reaches transmitCreditLimit with currentCreditGainRate
+         setCurrentCredit(transmitCreditLimit);
+@@ -77,6 +93,22 @@
+     }
+     else
+         throw cRuntimeError("Unknown message");
++}
++
++void CreditBasedGate::applyRateChange()
++{
++    // Credit accrued so far is computed with the old rates and kept as it is.
++    updateCurrentState();
++    const RateChange& r = rateChanges[nextRateChange++];
++    EV_INFO << "Changing shaper rates: idle " << r.idle << " spend " << r.spend << " max " << r.max << EV_ENDL;
++    idleCreditGainRate = r.idle;
++    transmitCreditSpendRate = r.spend;
++    maxCredit = r.max;
++    updateCurrentCreditGainRate();
++    updateGateState();
++    scheduleChangeTimer();
++    if (nextRateChange < rateChanges.size())
++        scheduleAt(rateChanges[nextRateChange].time, rateTimer);
+ }
+ 
+ void CreditBasedGate::finish()
+@@ -135,7 +167,9 @@
+ void CreditBasedGate::updateCurrentCredit()
+ {
+     double value = lastCurrentCreditEmitted + currentCreditGainRate * (simTime() - lastCurrentCreditEmittedTime).dbl();
+-    value = std::max(minCredit, std::min(maxCredit, value));
++    // certnet patch: credit above maxCredit (left by a rate decrease) is kept, not clipped
++    double upper = std::max(maxCredit, lastCurrentCreditEmitted);
++    value = std::max(minCredit, std::min(upper, value));
+     setCurrentCredit(value);
+ }
+ 
+--- src/inet/queueing/gate/CreditBasedGate.h
++++ src/inet/queueing/gate/CreditBasedGate.h
+@@ -41,6 +41,12 @@
+ 
+     cMessage *changeTimer = nullptr;
+ 
++    // certnet patch: scheduled changes of the shaper rates (rateSchedule parameter)
++    struct RateChange { simtime_t time; double idle; double spend; double max; };
++    std::vector<RateChange> rateChanges;
++    cMessage *rateTimer = nullptr;
++    size_t nextRateChange = 0;
++
+   protected:
+     virtual void initialize(int stage) override;
+     virtual void handleMessage(cMessage *message) override;
+@@ -60,9 +66,10 @@
+ 
+     virtual void updateGateState();
+     virtual void scheduleChangeTimer();
++    virtual void applyRateChange();
+ 
+   public:
+-    virtual ~CreditBasedGate() { cancelAndDelete(changeTimer); }
++    virtual ~CreditBasedGate() { cancelAndDelete(changeTimer); cancelAndDelete(rateTimer); }
+ 
+     virtual void handleCanPullPacketChanged(const cGate *gate) override;
+ 
+--- src/inet/queueing/gate/CreditBasedGate.ned
++++ src/inet/queueing/gate/CreditBasedGate.ned
+@@ -38,6 +38,7 @@
+         double transmitCreditLimit = default(0); // Credit limit above which the gate is open
+         double minCredit = default(-inf); // Minimum number of credits
+         double maxCredit = default(inf); // Maximum number of credits
++        string rateSchedule = default(""); // certnet patch: "t idle spend max; ..." rate changes at given times
+         bool accumulateCreditInGuardBand = default(false); // Whether credit increases during implicit guard band when no packets can be sent anymore
+         displayStringTextFormat = default("contains {currentCredit} cr, rate {currentCreditGainRate} crps\nserved %p pk (%l)"); // Determines display string text above the submodule
+         @class(CreditBasedGate);

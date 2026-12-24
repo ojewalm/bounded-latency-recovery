@@ -22,8 +22,8 @@ def f(x, n=2):
 
 # 8-switch incidents: results/e34_settle_<arch>.jsonl (same networks; e50_settle.py reproduces them);
 # 12-switch incidents: e50_settle.py --sizes 12, with 60 flows as in E16 (E34 used 100)
-settle = {a: [r["settle_ms"] for r in load(R / f"e34_settle_{a}.jsonl") if r["switches"] == 8]
-          + [r["settle_ms"] for r in load(R / f"e50_settle_f12-60_sizes12_{a}.jsonl")] for a in ARCHS}
+# The paper uses e50_settle.py on 8- and 12-switch rings with 60 flows (results/e50cor_*).
+settle = {a: [r["settle_ms"] for r in load(R / f"e50cor_settle_f12-60_sizes8-12_{a}.jsonl")] for a in ARCHS}
 hdr = ("| arch | T_inst ms | runs | failures | interruption median / max ms | model 1+Delta+2T: median per run (max) ms "
        "| med interr. - (1+Delta+T): median | max interr. over model | settling median ms | ratio max (window) | ratio max (run) "
        "| per packet: union / deadline | misses (run/window) | Delta median ms |")
@@ -50,5 +50,5 @@ for a in ARCHS:
                    f"{sum(r['misses'] for r in v)}/{sum(r['window_misses'] for r in v)} | {f(st.median(r['Delta_ms'] for r in v))} |")
 for a in ARCHS:
     if settle[a]:
-        out.append(f"\nsettle {a} (T_inst=0, 60 flows on 12-switch rings): incidents {len(settle[a])}, median {st.median(settle[a]):.2f}, max {max(settle[a]):.2f} ms")
+        out.append(f"\nsettle {a} (T_inst=0, 60 flows on 8- and 12-switch rings): incidents {len(settle[a])}, median {st.median(settle[a]):.2f}, max {max(settle[a]):.2f} ms")
 print("\n".join(out))

@@ -44,7 +44,8 @@ for arch in ("tas_sp", "tas_cbs"):
     e = rows(f"e10e_separation_needed_{arch}.jsonl")
     print(arch, "50 us: over two-regime max %.2f, cases over %d/%d, over plan max %.3f"
           % (max(r["over_union"] for r in d), sum(r["over_union"] > 1 for r in d), len(d), max(r["over_plan"] for r in d)))
-    print(arch, "neutral step:", sorted((r["eps_us"], r["over_union"]) for r in e), "Delta_us", e[0]["Delta_us"])
+    e = [r for r in e if "_g300_v100_" not in r["tag"]]  # the g300/v100 case is not in the table
+    print(arch, "neutral step:", sorted((r["eps_us"], r["over_union"]) for r in e), "Delta_us", sorted({round(r["Delta_us"], 1) for r in e}))
     dr = rows(f"e46_drain_cascade_{arch}.jsonl")
     so = rows(f"e46_stoehrmann_{arch}.jsonl")
     print(arch, "drain wait: v/cfg max %.2f, v/plan max %.3f, drain %.1f ms, Delta %.0f ms, plan/cfg %.1f"

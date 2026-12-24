@@ -94,6 +94,7 @@ the file each comes from.
 
 | Paper result | Command | Output file | Approx. run time |
 |---|---|---|---|
+| Worked example after Lemma 5: D = 0.65 ms, Γ = 0.49 ms, Δ = 2.29 ms; v at 222 µs alone, 293 µs with U_2, 229 µs with U_3 | `python3 experiments/ex_lemma5.py` | printed | seconds |
 | Setup: 150 runs with slope changes, 8,922 departures within 0.03 ns of 802.1Q 8.6.8.2 | `sh experiments/run_e17_grid.sh` (calls `e17_slope_patch_check.py --i1 --i2 --tc`) | `results/e17_slope_check_grid.jsonl` | 5 min (ts) |
 | Pessimism: largest ratio 0.43 (TAS+SP), 0.42 (TAS+CBS) over 20 runs and 1,760 flow-run pairs | `sh experiments/run_e1_arch.sh` (calls `e1_bound_vs_inet.py --arch A [--ir] [--sync] --switches 8 --flows 60 --seed 0..4`; `--switches 20 --flows 200 --hosts 2 --chords 6 --seed 0,1`; `--topo zonal --switches 6 --flows 60 --hosts 4 --seed 0..2`; `--run`); summary: `paper_numbers.py` | `results/e1_*_<arch>/e1.json` | not logged |
 | Table "constructed", row 1 (50 µs, two-regime bound 4.5 / 2.9) and the text "9 of 9, 8 of 9, at most 0.41" | TAS+SP: `e10d_tfa_probe.py --arch tas_sp --fanin 3 --vpayload 1000 --k {40,80,160} --grate G --vrate V` for (G,V) in {(300e6,600e6),(200e6,700e6),(400e6,500e6)}; TAS+CBS: the `e10d` jobs of `run_std_cbs.py` ((150,300),(100,350),(200,250) Mb/s, `--wdroot std_e10d`) | `results/e10d_tfa_probe_<arch>.jsonl` | not logged |
@@ -155,9 +156,8 @@ come from the current version, stored in `results/e49_benchmark_cor/`
 
 ## TAS+ATS results
 
-The paper reports the memory probe, the median separation times and the
-delay ratios of TAS+ATS; the other rows are further TAS+ATS results of the
-analysis and the simulations.
+These results belong to the TAS+ATS extension in Part B of `supplement.pdf`;
+the paper itself covers TAS+SP and TAS+CBS.
 
 | Result | Command | Output file | Approx. run time |
 |---|---|---|---|

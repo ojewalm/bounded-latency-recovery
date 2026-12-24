@@ -1,6 +1,6 @@
-"""Worked example after Lemma 5 (Regime separation): line A-B-S, cross flow x
-(1 Mb/s, burst of K frames) on A-B, z at rz of the link rate on A-B-S, v at rv
-of the link rate on B-S; the plan stops x, then starts v.
+"""Worked example after Lemma 5 (Regime separation): line S1-S2-S3 (switches A, B, S
+below), cross flow x (1 Mb/s, burst of K frames) on S1-S2, z at rz of the link
+rate on S1-S2-S3, v at rv of the link rate on S2-S3; the plan stops x, then starts v.
 Usage: python3 experiments/ex_lemma5.py [arch K rz rv], default tas_sp 10 0.45 0.1.
 Prints D, Gamma, Delta and the bounds of v quoted in the paper."""
 import sys, json
@@ -40,7 +40,6 @@ st = separation_time([u.copy() for u in seq], 0.0)
 out = {"D_ms": st["D"]*1e3, "W_max_ms": st["W_max"]*1e3, "Gamma_ms": st["L"]*1e3, "Delta_ms": st["Delta"]*1e3,
        "drain_ms": max(max(c.flow_bounds.values()) for c in cs)*1e3,
        "v_cfg_us": cs[2].flow_bounds["v"]*1e6, "v_plan_us": max(c.flow_bounds.get("v",0) for c in pc)*1e6,
-       "z_Y0_us": cs[0].flow_bounds["z"]*1e6, "x_Y0_us": cs[0].flow_bounds["x"]*1e6, "z_plan_us": max(c.flow_bounds.get("z",0) for c in pc)*1e6,
-       "hop_B_S_Y2_cfg_us": None}
+       "z_Y0_us": cs[0].flow_bounds["z"]*1e6, "x_Y0_us": cs[0].flow_bounds["x"]*1e6, "z_plan_us": max(c.flow_bounds.get("z",0) for c in pc)*1e6}
 out["v_U3_us"]=pc[3].flow_bounds["v"]*1e6; out["v_U2_us"]=pc[2].flow_bounds["v"]*1e6
 print(json.dumps({k:(round(v,2) if isinstance(v,float) else v) for k,v in out.items()}))

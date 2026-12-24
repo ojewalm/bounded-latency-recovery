@@ -97,7 +97,7 @@ the file each comes from.
 | Worked example after Lemma 5: D = 0.65 ms, Γ = 0.49 ms, Δ = 2.29 ms; v at 222 µs alone, 293 µs with U_2, 229 µs with U_3 | `python3 experiments/ex_lemma5.py` | printed | seconds |
 | Setup: 150 runs with slope changes, 8,922 departures within 0.03 ns of 802.1Q 8.6.8.2 | `sh experiments/run_e17_grid.sh` (calls `e17_slope_patch_check.py --i1 --i2 --tc`) | `results/e17_slope_check_grid.jsonl` | 5 min (ts) |
 | Pessimism: largest ratio 0.43 (TAS+SP), 0.42 (TAS+CBS) over 20 runs and 1,760 flow-run pairs | `sh experiments/run_e1_arch.sh` (calls `e1_bound_vs_inet.py --arch A [--ir] [--sync] --switches 8 --flows 60 --seed 0..4`; `--switches 20 --flows 200 --hosts 2 --chords 6 --seed 0,1`; `--topo zonal --switches 6 --flows 60 --hosts 4 --seed 0..2`; `--run`); summary: `paper_numbers.py` | `results/e1_*_<arch>/e1.json` | not logged |
-| Table "constructed", row 1 (50 µs, two-regime bound 4.5 / 2.9) and the text "9 of 9, 8 of 9, at most 0.41" | TAS+SP: `e10d_tfa_probe.py --arch tas_sp --fanin 3 --vpayload 1000 --k {40,80,160} --grate G --vrate V` for (G,V) in {(300e6,600e6),(200e6,700e6),(400e6,500e6)}; TAS+CBS: the `e10d` jobs of `run_std_cbs.py` ((150,300),(100,350),(200,250) Mb/s, `--wdroot std_e10d`) | `results/e10d_tfa_probe_<arch>.jsonl` | not logged |
+| Table "constructed", row 1 (50 µs, two-regime bound 4.5 / 2.9) and the text "9 of 9, 8 of 9, at most 0.40" | TAS+SP: `e10d_tfa_probe.py --arch tas_sp --fanin 3 --vpayload 1000 --k {40,80,160} --grate G --vrate V` for (G,V) in {(300e6,600e6),(200e6,700e6),(400e6,500e6)}; TAS+CBS: the `e10d` jobs of `run_std_cbs.py` ((150,300),(100,350),(200,250) Mb/s, `--wdroot std_e10d`) | `results/e10d_tfa_probe_<arch>.jsonl` | not logged |
 | Row 2 (neutral step, 5.3 / 3.8 with steps 1 or 3 ms apart; Δ = 47 ms) | TAS+SP: `e10e_separation_needed.py --arch tas_sp --k 160 --grate 200e6 --vrate 700e6 --eps {50e-6,1e-3,5e-3,7e-3,10e-3,15154e-6,47e-3}`; TAS+CBS: the `e10e` jobs of `run_std_cbs.py` (`--k 80 --grate 100e6 --vrate 350e6`, eps 50 µs to 47.3 ms) | `results/e10e_separation_needed_<arch>.jsonl` | not logged |
 | Row 3 (one drain wait, 7.5 / 6.4) and the drain-wait paragraph (drain 22.6 / 44.8 ms, Δ 0.61 / 1.2 s, plan bound 26 / 40 times, at most 0.12 with Δ) | `e46_drain_cascade.py --arch A --victim L2 --chains 1 --fanin 6 --k 80 --rz 0.8 --rv 0.1 --seed {0,1,2}` (arms `drain,certified`) | `results/e46_drain_cascade_<arch>.jsonl` | not logged |
 | Row 4 (wait of Stöhrmann et al., 16 / 17; measured 6.9 / 13.4 ms, computed 5.8 ms; at most 0.63 / 0.42 of the plan bound) | same arguments plus `--arms stoe_oracle,stoe_formula --out results/e46_stoehrmann_<arch>.jsonl`, after the drain run (it reads the drain run's INET output) | `results/e46_stoehrmann_<arch>.jsonl` | not logged |
@@ -156,8 +156,7 @@ come from the current version, stored in `results/e49_benchmark_cor/`
 
 ## TAS+ATS results
 
-These results belong to the TAS+ATS extension in Part B of `supplement.pdf`;
-the paper itself covers TAS+SP and TAS+CBS.
+These results belong to the TAS+ATS extension in Part B of `supplement.pdf`.
 
 | Result | Command | Output file | Approx. run time |
 |---|---|---|---|
